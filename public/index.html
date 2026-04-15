@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salinas Valley ROI Calculator</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Salinas Valley Review Build</p>
+        <h1>ROI calculator for lettuce thinning, weeding, and precision crop applications</h1>
+        <p class="hero-copy">
+          Compare current field programs against AI sprayers or laser weeders using your own numbers.
+          The calculator is set up for lettuce-only programs, other crops only, or lettuce plus other crops together.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="open-guide" class="button button-ghost" type="button">How to use the calculator</button>
+        <a class="button button-soft" href="./Smart_Spray_ROI_Calculation_Documentation_Detailed.pdf" target="_blank" rel="noreferrer">Open original PDF</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Step 1</p>
+          <h2>Program setup</h2>
+        </div>
+        <p class="section-note">Numeric fields start blank so you can enter current-year values directly.</p>
+      </div>
+
+      <div class="field-grid field-grid-top">
+        <label class="field">
+          <span>Crop program</span>
+          <select id="program-type">
+            <option value="lettuce_only">Lettuce only</option>
+            <option value="other_only">Other crops only</option>
+            <option value="lettuce_plus_other">Lettuce + other crops</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Technology</span>
+          <select id="technology">
+            <option value="ai_sprayer">AI sprayer</option>
+            <option value="laser_weeder">Laser weeder</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Acquisition</span>
+          <select id="acquisition">
+            <option value="service">Service</option>
+            <option value="purchase">Purchase</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="lettuce-section" class="panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Step 2</p>
+          <h2>Lettuce program</h2>
+        </div>
+        <p class="section-note">Use this block for lettuce thinning plus weeding in the same field program.</p>
+      </div>
+
+      <div class="field-grid">
+        <label class="field field-span-2">
+          <span>Current lettuce scenario</span>
+          <select id="lettuce-baseline">
+            <option value="hand_cultivator">Hand thinning + cultivator</option>
+            <option value="mantis_followup">Mantis + follow-up crew</option>
+            <option value="mantis_cleanup">Mantis + cleanup cultivator</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Lettuce acres</span>
+          <input id="lettuce-acres" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Weed pressure (0-10)</span>
+          <input id="lettuce-weed-pressure" type="number" min="0" max="10" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Hand crew labor rate ($/hour)</span>
+          <input id="lettuce-labor-rate" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current cultivator passes</span>
+          <input id="lettuce-current-cultivator-passes" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current cultivator cost ($/acre/pass)</span>
+          <input id="lettuce-current-cultivator-cost" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current thinning crew hours (hours/acre)</span>
+          <input id="lettuce-current-thinning-hours" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current Mantis service ($/acre)</span>
+          <input id="lettuce-current-mantis-service" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current follow-up crew hours (hours/acre)</span>
+          <input id="lettuce-current-followup-hours" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Candidate service fee ($/acre)</span>
+          <input id="lettuce-candidate-service" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Candidate machine field speed (acres/hour)</span>
+          <input id="lettuce-machine-speed" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Machine operator labor rate ($/hour)</span>
+          <input id="lettuce-operator-rate" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Machine fuel and wear ($/acre)</span>
+          <input id="lettuce-fuel-cost" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Residual doubles crew hours (hours/acre)</span>
+          <input id="lettuce-residual-doubles" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Residual true doubles crew hours (hours/acre)</span>
+          <input id="lettuce-residual-true-doubles" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Residual weed crew hours (hours/acre)</span>
+          <input id="lettuce-residual-weeds" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+      </div>
+    </section>
+
+    <section id="other-section" class="panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Step 3</p>
+          <h2>Other crops program</h2>
+        </div>
+        <p class="section-note">Use this block for broccoli, spinach, celery, carrots, and other specialty crops.</p>
+      </div>
+
+      <div class="field-grid">
+        <label class="field field-span-2">
+          <span>Current other-crop scenario</span>
+          <select id="other-baseline">
+            <option value="cultivator_hand">Cultivator + hand crew</option>
+            <option value="hand_only">Hand crew only</option>
+            <option value="cultivator_plus_spray">Cultivator + hand crew + blanket spray</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Other-crop acres</span>
+          <input id="other-acres" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Weed pressure (0-10)</span>
+          <input id="other-weed-pressure" type="number" min="0" max="10" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Hand crew labor rate ($/hour)</span>
+          <input id="other-labor-rate" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current cultivator passes</span>
+          <input id="other-current-cultivator-passes" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current cultivator cost ($/acre/pass)</span>
+          <input id="other-current-cultivator-cost" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Current hand crew hours (hours/acre)</span>
+          <input id="other-current-hand-hours" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Candidate service fee ($/acre)</span>
+          <input id="other-candidate-service" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Candidate machine field speed (acres/hour)</span>
+          <input id="other-machine-speed" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Machine operator labor rate ($/hour)</span>
+          <input id="other-operator-rate" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Machine fuel and wear ($/acre)</span>
+          <input id="other-fuel-cost" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Residual follow-up crew hours (hours/acre)</span>
+          <input id="other-residual-hours" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+      </div>
+
+      <div id="precision-section" class="subpanel">
+        <label class="checkbox-row">
+          <input id="other-precision-enabled" type="checkbox">
+          <span>Include AI sprayer savings from precise pesticide, fungicide, fertilizer, biological, or other beneficial applications.</span>
+        </label>
+
+        <div id="precision-detail-section" class="field-grid">
+          <label class="field">
+            <span>Precision application passes per year</span>
+            <input id="other-precision-passes" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+
+          <label class="field">
+            <span>Blanket application input cost ($/acre/pass)</span>
+            <input id="other-blanket-cost" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+
+          <label class="field">
+            <span>Expected input reduction (%)</span>
+            <input id="other-precision-savings" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Step 4</p>
+          <h2>Shared machine economics</h2>
+        </div>
+        <p class="section-note">These fields matter only when the grower is evaluating a machine purchase.</p>
+      </div>
+
+      <div id="service-note" class="note-block">
+        Service mode keeps ownership costs out of the calculation and compares only annual operating and service costs.
+      </div>
+
+      <div id="purchase-section" class="field-grid">
+        <label class="field">
+          <span>Purchase price ($)</span>
+          <input id="purchase-price" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Machine life (years)</span>
+          <input id="machine-life-years" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span>Annual subscription ($/year)</span>
+          <input id="annual-subscription" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label id="lettuce-model-fee-field" class="field">
+          <span>Lettuce model fee ($/year)</span>
+          <input id="lettuce-model-fee" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+
+        <label id="other-model-fee-field" class="field">
+          <span>Other-crop model fee ($/year)</span>
+          <input id="other-model-fee" type="number" min="0" step="0.1" inputmode="decimal">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Step 5</p>
+          <h2>ROI results</h2>
+        </div>
+        <button id="download-report" class="button button-primary" type="button" disabled>Download scenario PDF</button>
+      </div>
+
+      <p id="result-status" class="note-block">
+        Enter your own values to generate results. Use “How to use the calculator” if you want a field-by-field guide.
+      </p>
+
+      <div id="metric-grid" class="metric-grid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cost line</th>
+              <th>Current program</th>
+              <th>Candidate program</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-rows"></tbody>
+        </table>
+      </div>
+
+      <div id="result-insight" class="insight-block">
+        The calculator will summarize annual savings, labor changes, follow-up crew needs, and ownership economics once the visible fields are filled in.
+      </div>
+    </section>
+  </main>
+
+  <div id="guide-modal" class="guide-modal" hidden>
+    <div id="guide-backdrop" class="guide-modal-backdrop"></div>
+    <div class="guide-modal-panel" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+      <div class="guide-modal-header">
+        <div>
+          <p class="eyebrow">Calculator guide</p>
+          <h2 id="guide-modal-title">How to use the calculator</h2>
+        </div>
+        <button id="guide-close" class="button button-ghost" type="button">Close</button>
+      </div>
+      <div class="guide-modal-actions">
+        <a class="button button-soft" href="./how-to-use.html" target="_blank" rel="noreferrer">Open in new tab</a>
+        <button id="guide-download-pdf" class="button button-primary" type="button">Download PDF</button>
+      </div>
+      <div id="guide-modal-content" class="guide-modal-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
